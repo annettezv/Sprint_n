@@ -2,8 +2,7 @@ from selenium.webdriver.common.by import By
 
 
 class TaxiOrderPageLocators:
-    """Локаторы для страницы заказа такси"""
-    
+
     # Форма заказа
     ORDER_FORM = (By.XPATH, "//div[@class='tariff-picker shown']")
     
@@ -39,7 +38,6 @@ class TaxiOrderPageLocators:
     # Динамические локаторы для тарифов
     @staticmethod
     def get_tariff_by_name(tariff_name):
-        """Получить локатор тарифа по названию"""
         return (By.XPATH, f"//*[contains(text(), '{tariff_name}')]")
 
     REQUIREMENTS_ARROW = (By.XPATH, "//div[@class='reqs-arrow']")
@@ -50,7 +48,6 @@ class TaxiOrderPageLocators:
     
     @staticmethod
     def get_checkbox_by_id(checkbox_id):
-        """Получить локатор чекбокса по ID"""
         return (By.ID, checkbox_id)
     
     LAPTOP_TABLE_BY_TEXT = (By.XPATH, "//*[contains(text(), 'Столик для ноутбука')]")
@@ -62,4 +59,3 @@ class TaxiOrderPageLocators:
     # Локаторы для информационной иконки тарифа
     TARIFF_INFO_ICON_IN_TARIFF = (By.XPATH, "//div[@class='tcard active']//button")
     TARIFF_INFO_ICON_IN_PARENT = (By.CSS_SELECTOR, "[class*='info'], i")
-

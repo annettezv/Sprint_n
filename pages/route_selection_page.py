@@ -2,7 +2,6 @@ import allure
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
 from locators.route_selection_page_locators import RouteSelectionPageLocators
-import time
 
 
 class RouteSelectionPage(BasePage):
@@ -34,23 +33,13 @@ class RouteSelectionPage(BasePage):
 
     @allure.step("Получить время маршрута")
     def get_route_time(self):
-        try:
-            time_elements = self.find_elements(RouteSelectionPageLocators.ROUTE_TIME)
-            if time_elements:
-                return time_elements[0].text
-        except:
-            pass
-        return None
+        time_elements = self.find_elements(RouteSelectionPageLocators.ROUTE_TIME)
+        return time_elements[0].text
 
     @allure.step("Получить стоимость маршрута")
     def get_route_cost(self):
-        try:
-            cost_elements = self.find_elements(RouteSelectionPageLocators.ROUTE_COST)
-            if cost_elements:
-                return cost_elements[0].text
-        except:
-            pass
-        return None
+        cost_elements = self.find_elements(RouteSelectionPageLocators.ROUTE_COST)
+        return cost_elements[0].text
 
     @allure.step("Проверить отображение достпуных транспортов")
     def is_transport_types_visible(self):
@@ -76,11 +65,8 @@ class RouteSelectionPage(BasePage):
 
     @allure.step("Проверить, что кнопка вызова такси кликабельна")
     def is_call_taxi_button_enabled(self):
-        try:
-            button = self.find_element(RouteSelectionPageLocators.CALL_TAXI_BUTTON)
-            return button.is_enabled() and button.is_displayed()
-        except:
-            return False
+        button = self.find_element(RouteSelectionPageLocators.CALL_TAXI_BUTTON)
+        return button.is_enabled() and button.is_displayed()
 
     @allure.step("Кликнуть на кнопку вызова такси")
     def click_call_taxi_button(self):
@@ -92,11 +78,8 @@ class RouteSelectionPage(BasePage):
 
     @allure.step("Проверить, что кнопка вызова такси кликабельна")
     def is_book_button_enabled(self):
-        try:
-            button = self.find_element(RouteSelectionPageLocators.BOOK_BUTTON)
-            return button.is_enabled() and button.is_displayed()
-        except:
-            return False
+        button = self.find_element(RouteSelectionPageLocators.BOOK_BUTTON)
+        return button.is_enabled() and button.is_displayed()
 
     @allure.step("Кликнуть кнопку вызова такси")
     def click_book_button(self):

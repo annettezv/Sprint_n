@@ -2,8 +2,7 @@ from selenium.webdriver.common.by import By
 
 
 class WaitingPageLocators:
-    """Локаторы для окна ожидания машины и завершённого заказа"""
-    
+
     # Окно ожидания машины
     WAITING_WINDOW = (By.XPATH, "//div[text()='Поиск машины']")
     SEARCH_TIMER = (By.XPATH, "//div[@class='order-header-time']")
@@ -21,7 +20,6 @@ class WaitingPageLocators:
     DRIVER_NAME = (By.XPATH, "//div[@class='order-button']//following-sibling::div")
     DRIVER_PHOTO = (By.XPATH, "//div[@class='order-button']//following-sibling::img")
 
-    
     # Кнопка "Детали"
     DETAILS_BUTTON = (By.XPATH, "//div[@class='order-btn-group' and ./div[text()='Детали']]")
     
@@ -34,4 +32,3 @@ class WaitingPageLocators:
     
     # Кнопка "Отмена"
     CANCEL_BUTTON = (By.XPATH, "//div[text()='Отменить']/preceding-sibling::button[@class='order-button']")
-

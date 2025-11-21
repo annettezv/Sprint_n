@@ -2,8 +2,7 @@ from selenium.webdriver.common.by import By
 
 
 class RouteSelectionPageLocators:
-    """Локаторы для блока выбора маршрута"""
-    
+
     # Блок выбора маршрута
     ROUTE_SELECTION_BLOCK = (By.XPATH, "//div[@class='type-picker shown']")
     
@@ -33,4 +32,3 @@ class RouteSelectionPageLocators:
     # Время и стоимость маршрута
     ROUTE_TIME = (By.CSS_SELECTOR, "[class*='time'], [class*='Time'], [class*='duration']")
     ROUTE_COST = (By.CSS_SELECTOR, "[class*='cost'], [class*='Cost'], [class*='price']")
-

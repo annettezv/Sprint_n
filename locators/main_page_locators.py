@@ -2,8 +2,7 @@ from selenium.webdriver.common.by import By
 
 
 class MainPageLocators:
-    """Локаторы для главной страницы"""
-    
+
     # Поля адресов
     FROM_FIELD = (By.CSS_SELECTOR, "[placeholder*='Откуда'], input[data-testid*='from'], input[id*='from']")
     FROM_FIELD_INPUT = (By.CSS_SELECTOR, "input[placeholder*='Откуда'], input[placeholder*='откуда']")

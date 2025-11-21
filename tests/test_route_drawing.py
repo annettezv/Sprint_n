@@ -6,7 +6,6 @@ class TestRouteDrawing:
 
     @allure.title("Отрисовка маршрута при вводе двух разных адресов")
     def test_different_addresses_shows_two_points(self, driver):
-        # with allure.step("Открыть главную страницу"):
             main_page = MainPage(driver)
             main_page.open()
         

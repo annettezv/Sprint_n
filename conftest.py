@@ -8,12 +8,7 @@ import allure
 import os
 
 from configs.urls import Urls
-
-
-@pytest.fixture(scope="session")
-def base_url():
-    """Fixture для base URL"""
-    return "https://ez-route.stand.praktikum-services.ru/"
+from pages.main_page import MainPage
 
 
 @pytest.fixture(scope="function")
@@ -27,6 +22,18 @@ def driver():
     driver.get(Urls.BASE_PAGE_URL)
     yield driver
     driver.quit()
+
+
+@pytest.fixture(autouse=True)
+def setup_for_taxi_order(driver):
+    """Фикстура для настройки страницы заказа такси с введенными адресами"""
+    main_page = MainPage(driver)
+    main_page.open()
+    main_page.enter_addresses(
+        MainPage.ADDRESS_1,  # Хамовнический вал, 34
+        MainPage.ADDRESS_2   # Зубовский бульвар, 37
+    )
+    yield
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
